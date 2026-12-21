@@ -453,14 +453,16 @@ main { padding-top: var(--header-h); }
 .cat-chips .nav-link { border: 1px solid var(--color-border-strong); white-space: nowrap; }
 .cat-chips .nav-link:not(.active):hover { background: var(--color-action-secondary-bg-hover); }
 .cat-chips .nav-link.active { border-color: var(--color-action-primary-bg); }
-@media (max-width: 991.98px) {
-  .cat-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--space-8); }
+@media (max-width: 767.98px) {
+  /* vertical padding keeps the focus ring inside the scroll box (overflow clips it otherwise) */
+  .cat-chips { flex-wrap: nowrap; overflow-x: auto; margin: calc(-1 * var(--space-8)) calc(-1 * var(--gutter)) 0; padding: var(--space-8) var(--gutter); }
 }
 .menu-cat { scroll-margin-top: calc(var(--header-h) + var(--space-24)); }
 .menu-list { --bs-list-group-bg: transparent; --bs-list-group-color: inherit; --bs-list-group-border-color: var(--color-border-default); --bs-list-group-item-padding-x: 0; --bs-list-group-item-padding-y: var(--space-16); }
 .menu-thumb { width: 72px; height: 72px; flex: none; border-radius: var(--radius-md); object-fit: cover; background: var(--color-bg-surface); }
 .menu-item__name { font-family: var(--font-heading); font-weight: 700; font-size: 20px; line-height: 26px; }
 .menu-item__desc { color: var(--color-text-secondary); font-size: 14px; line-height: 20px; }
+.menu-list .price { line-height: 26px; } /* same line box as .menu-item__name so price and name align */
 .night-menu { border: 1.5px dashed var(--color-text-accent); border-radius: var(--radius-xl); padding: var(--space-32) var(--space-24); }
 @media (min-width: 992px) { .night-menu { padding: var(--space-48); } }
 .back-row { background: var(--color-bg-surface); padding: var(--space-32) 0; }

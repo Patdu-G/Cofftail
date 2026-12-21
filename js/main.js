@@ -239,21 +239,35 @@
     var count = document.getElementById("menu-count");
     var current = "all";
 
+    // Searchable text: name, description and real badges, but not the "Sample item" marker
+    // (otherwise typing "sample" or "item" matches every placeholder dish)
+    function searchText(item) {
+      if (item._searchText == null) {
+        var clone = item.cloneNode(true);
+        clone.querySelectorAll(".badge-sample").forEach(function (b) { b.remove(); });
+        item._searchText = clone.textContent.replace(/\s+/g, " ").toLowerCase();
+      }
+      return item._searchText;
+    }
+
     function applyFilter() {
       var q = search.value.trim().toLowerCase(), total = 0;
       cats.forEach(function (cat) {
         var catMatch = current === "all" || cat.getAttribute("data-cat") === current, visible = 0;
         cat.querySelectorAll("[data-item]").forEach(function (item) {
-          var show = catMatch && (!q || item.textContent.toLowerCase().indexOf(q) !== -1);
+          var show = catMatch && (!q || searchText(item).indexOf(q) !== -1);
           item.classList.toggle("d-none", !show);
           if (show) visible++;
         });
         cat.classList.toggle("d-none", visible === 0);
+        // Hide the grid column too, so a filtered list doesn't leave an empty column/gap behind
+        var col = cat.parentElement.classList.contains("col") ? cat.parentElement : null;
+        if (col) col.classList.toggle("d-none", visible === 0);
         total += visible;
       });
       empty.classList.toggle("d-none", total !== 0);
       empty.querySelector("[data-empty-q]").textContent = q ? "“" + search.value.trim() + "”" : "this filter";
-      count.textContent = total === 1 ? "1 item shown" : total + " items shown";
+      count.textContent = total === 0 ? "No items match" : total === 1 ? "1 item shown" : total + " items shown";
     }
     pills.forEach(function (p) {
       p.addEventListener("click", function () {

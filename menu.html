@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital@1&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/styles.css?v=13">
+  <link rel="stylesheet" href="css/styles.css?v=14">
 </head>
 <body>
   <!-- Icon sprite (same 24px line icons as the Figma "Icon/*" components) -->
@@ -114,18 +114,16 @@
           <h1 class="t-display-m" id="menu-title">The full menu</h1>
           <p class="t-kicker c-accent">brewed by day</p>
           <p class="t-body-l c-secondary">Coffee, matcha, comfort food and rice meals.</p>
-          <p class="t-body-s"><span class="badge badge-sample">Sample prices</span> Sample prices — final prices to be confirmed.</p>
+          <p class="t-body-s"><span class="badge badge-sample">Sample prices</span> Final prices to be confirmed.</p>
         </div>
-        <div class="row g-3 align-items-end mt-3">
-          <div class="col-md-6 col-lg-4">
+        <div class="row mt-4">
+          <div class="col-md-8 col-lg-5">
             <label class="form-label" for="menu-search">Search the menu</label>
             <input class="form-control" id="menu-search" type="search" placeholder="e.g. latte, matcha, fries" autocomplete="off" aria-describedby="menu-count">
-          </div>
-          <div class="col-md-6 col-lg-8">
-            <p class="t-body-s c-secondary" id="menu-count" role="status" aria-live="polite"></p>
+            <p class="form-text t-body-s mt-2" id="menu-count" role="status" aria-live="polite"></p>
           </div>
         </div>
-        <nav class="mt-4" aria-label="Filter by category">
+        <div class="mt-3" role="group" aria-label="Filter by category">
           <ul class="nav nav-pills cat-chips gap-2">
             <li class="nav-item"><button class="nav-link active" type="button" data-filter="all" aria-pressed="true">All</button></li>
             <li class="nav-item"><button class="nav-link" type="button" data-filter="coffee" aria-pressed="false">Coffee</button></li>
@@ -135,7 +133,7 @@
             <li class="nav-item"><button class="nav-link" type="button" data-filter="rice-meals" aria-pressed="false">Rice meals</button></li>
             <li class="nav-item"><button class="nav-link" type="button" data-filter="night" aria-pressed="false">Night menu</button></li>
           </ul>
-        </nav>
+        </div>
       </div>
     </section>
 
@@ -147,32 +145,32 @@
             <h2 class="t-h3 mb-2" id="cat-coffee">Coffee</h2>
             <ul class="list-group list-group-flush menu-list">
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="price">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Iced Sea Salt Latte</h3><span class="badge">Reviewer favorite</span><p class="menu-item__desc">The drink reviewers mention most.</p></div>
               <p class="price" data-sample="price">₱150</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="price">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1603374399574-4cf3f4d79d34?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1603374399574-4cf3f4d79d34?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Hot Latte</h3><p class="menu-item__desc">With latte art, served in a black cup and saucer.</p></div>
               <p class="price" data-sample="price">₱130</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="price">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Iced Coffee</h3><p class="menu-item__desc">Served in branded clear cups.</p></div>
               <p class="price" data-sample="price">₱120</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Spanish Latte</h3><p class="menu-item__desc">Espresso with sweetened milk, hot or iced. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱150</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1527156231393-7023794f363c?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1527156231393-7023794f363c?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Caramel Macchiato</h3><p class="menu-item__desc">Vanilla milk, espresso and caramel drizzle. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱160</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1545731939-9c302d5d27ed?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1545731939-9c302d5d27ed?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Americano</h3><p class="menu-item__desc">Espresso and water, hot or iced. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱110</p>
             </li>
@@ -185,22 +183,22 @@
             <h2 class="t-h3 mb-2" id="cat-non-coffee">Matcha &amp; non-coffee</h2>
             <ul class="list-group list-group-flush menu-list">
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="price">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1749280447307-31a68eb38673?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1749280447307-31a68eb38673?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Matcha Latte</h3><p class="menu-item__desc">Matcha drinks, a favorite in Google reviews.</p></div>
               <p class="price" data-sample="price">₱150</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1749104028327-a33087ea4f47?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1749104028327-a33087ea4f47?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Strawberry Matcha</h3><p class="menu-item__desc">Matcha over strawberry milk and ice. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱170</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1717398804885-a6c22b3e5c2f?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1717398804885-a6c22b3e5c2f?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Hot Matcha</h3><p class="menu-item__desc">Whisked matcha with steamed milk. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱140</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1678261739137-85881474209c?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1678261739137-85881474209c?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Chocolate</h3><p class="menu-item__desc">Rich chocolate, hot or iced. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱130</p>
             </li>
@@ -213,22 +211,22 @@
             <h2 class="t-h3 mb-2" id="cat-food">Food</h2>
             <ul class="list-group list-group-flush menu-list">
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1735640268811-9c614c08b0dc?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1735640268811-9c614c08b0dc?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Carbonara</h3><p class="menu-item__desc">Creamy pasta with bacon and parmesan. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱210</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1588013273468-315fd88ea34c?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1588013273468-315fd88ea34c?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Tuna Pesto Pasta</h3><p class="menu-item__desc">Pesto pasta with tuna flakes. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱200</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1712746784291-e29d5d2694d4?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1712746784291-e29d5d2694d4?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Clubhouse Sandwich</h3><p class="menu-item__desc">Triple-decker with ham, egg and veggies, with fries. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱190</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="price">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1612927601601-6638404737ce?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1612927601601-6638404737ce?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Buldak Noodles</h3><p class="menu-item__desc">Fire-spicy Korean noodles with egg.</p></div>
               <p class="price" data-sample="price">₱180</p>
             </li>
@@ -241,22 +239,22 @@
             <h2 class="t-h3 mb-2" id="cat-snacks">Snacks</h2>
             <ul class="list-group list-group-flush menu-list">
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="price">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1771818708792-d671ae9b4b46?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1771818708792-d671ae9b4b46?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Loaded Nacho Fries</h3><p class="menu-item__desc">Fries with ground meat and cheese.</p></div>
               <p class="price" data-sample="price">₱180</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="price">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1609530127564-bee93ebe1c9e?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1609530127564-bee93ebe1c9e?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Fries</h3><p class="menu-item__desc">Classic, cheese or BBQ.</p></div>
               <p class="price" data-sample="price">₱120</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="price">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1768252688649-13d169feadc0?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1768252688649-13d169feadc0?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Nachos</h3><p class="menu-item__desc">Tortilla chips with cheese sauce and toppings.</p></div>
               <p class="price" data-sample="price">₱160</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Chicken Wings (6 pcs)</h3><p class="menu-item__desc">Buffalo or garlic parmesan. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱220</p>
             </li>
@@ -269,22 +267,22 @@
             <h2 class="t-h3 mb-2" id="cat-rice-meals">Rice meals</h2>
             <ul class="list-group list-group-flush menu-list">
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="price">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1772693471187-6e7d364f99ee?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1772693471187-6e7d364f99ee?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Fried Chicken Rice Meal</h3><p class="menu-item__desc">Fried rice, egg and fried chicken.</p></div>
               <p class="price" data-sample="price">₱180</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="price">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Fried Fish Rice Meal</h3><p class="menu-item__desc">Fried rice, egg and fried fish.</p></div>
               <p class="price" data-sample="price">₱170</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1569058242252-623df46b5025?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1569058242252-623df46b5025?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Tapsilog</h3><p class="menu-item__desc">Beef tapa, garlic rice and egg. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱180</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1568717099337-5aaecc090548?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1568717099337-5aaecc090548?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Chicken Teriyaki Rice</h3><p class="menu-item__desc">Glazed chicken over rice with veggies. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱190</p>
             </li>
@@ -308,27 +306,27 @@
           <p class="c-secondary"><span class="badge badge-sample">Sample</span> Confirm with Cofftail whether cocktails are served. For guests 18+ only; please drink responsibly.</p>
           <ul class="list-group list-group-flush menu-list">
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Espresso Martini</h3><p class="menu-item__desc">Vodka, coffee liqueur and a fresh espresso shot. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱220</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1777791375089-8c6443af11cb?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1777791375089-8c6443af11cb?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Irish Coffee</h3><p class="menu-item__desc">Hot coffee, Irish whiskey, sugar and cream. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱200</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1607687633950-c745bdb4da70?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1607687633950-c745bdb4da70?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Kahlúa Latte</h3><p class="menu-item__desc">Iced latte with coffee liqueur. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱210</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1634496064950-02f043806b09?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1634496064950-02f043806b09?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Virgin Mojito (mocktail)</h3><p class="menu-item__desc">Lime, mint and soda. No alcohol. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱150</p>
             </li>
             <li class="list-group-item d-flex align-items-start gap-3" data-item data-sample="item">
-              <img class="menu-thumb" src="https://images.unsplash.com/photo-1595977514600-72cbc8376c38?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" data-sample="photo">
+              <img class="menu-thumb" src="https://images.unsplash.com/photo-1595977514600-72cbc8376c38?w=160&amp;q=70&amp;auto=format&amp;fit=crop" width="72" height="72" alt="" loading="lazy" decoding="async" data-sample="photo">
               <div class="flex-grow-1 d-flex flex-column align-items-start gap-1"><h3 class="menu-item__name">Berry Lemonade (mocktail)</h3><p class="menu-item__desc">Berries, lemon and soda. No alcohol. <span class="badge badge-sample">Sample item</span></p></div>
               <p class="price" data-sample="price">₱140</p>
             </li>
@@ -397,6 +395,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-  <script src="js/main.js?v=13" defer></script>
+  <script src="js/main.js?v=14" defer></script>
 </body>
 </html>
