@@ -44,7 +44,7 @@ Everything invented for the demo is marked in the HTML with a `data-sample` attr
   Tapsilog, Chicken Teriyaki Rice. Verified items (sea salt latte, hot latte, iced coffee, matcha, buldak, loaded nacho fries,
   fries, nachos, chicken / fish rice meals) keep their names but have sample prices and descriptions.
 - **Night menu / cocktails** (`data-sample="section"` in `menu.html`): Espresso Martini, Irish Coffee, Kahlúa Latte and two mocktails.
-  Cocktails are NOT verified: confirm with Cofftail before publishing, or delete the section.
+  Cocktails are NOT verified, so the section and its filter button are hidden inside `<template>` tags. Once Cofftail confirms, remove both `<template>` wrappers to show them.
 - **Loyalty**: the demo sign-up form was removed in Dec 2026 because it saved nothing. The page says to scan the QR at the counter; confirm the exact rules.
 - **Booking inquiry form** (`data-sample="form"`): opens WhatsApp (`wa.me/639954433201`) with a prefilled message; no backend.
   Booking rules (deposits, minimum spend) are still TBC.
