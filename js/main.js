@@ -1,6 +1,6 @@
 /* Cofftail site behaviour (needs bootstrap.bundle loaded first).
-   Open/closed status, today's hours, header Day/Night theme, offcanvas helpers,
-   back-to-top, toast, booking inquiry -> WhatsApp, loyalty demo sign-up, menu search/filter. */
+   Open/closed status, today's hours, home header, home menu photo,
+   toast, booking inquiry -> WhatsApp, menu search/filter. */
 (function () {
   "use strict";
 
@@ -33,16 +33,17 @@
   }
 
   function fmt(mins) {
+    if (mins === 1440) return "midnight";
     var m = mins % 1440, h = Math.floor(m / 60), min = m % 60;
     return (h % 12 === 0 ? 12 : h % 12) + (min ? ":" + String(min).padStart(2, "0") : "") + " " + (h < 12 ? "AM" : "PM");
   }
 
   function computeStatus(now) {
     var today = HOURS[now.day], yesterday = HOURS[(now.day + 6) % 7];
-    if (yesterday.close > 1440 && now.minutes < yesterday.close - 1440) return { open: true, text: "Open now · until " + fmt(yesterday.close) };
-    if (now.minutes >= today.open && now.minutes < today.close) return { open: true, text: "Open now · until " + fmt(today.close) };
-    if (now.minutes < today.open) return { open: false, text: "Closed · opens " + fmt(today.open) };
-    return { open: false, text: "Closed · opens " + fmt(HOURS[(now.day + 1) % 7].open) };
+    if (yesterday.close > 1440 && now.minutes < yesterday.close - 1440) return { open: true, text: "Open now, until " + fmt(yesterday.close) };
+    if (now.minutes >= today.open && now.minutes < today.close) return { open: true, text: "Open now, until " + fmt(today.close) };
+    if (now.minutes < today.open) return { open: false, text: "Closed now, opens " + fmt(today.open) };
+    return { open: false, text: "Closed now, opens " + fmt(HOURS[(now.day + 1) % 7].open) };
   }
 
   function renderStatus() {
@@ -56,7 +57,7 @@
     document.querySelectorAll("[data-hours] tr[data-day]").forEach(function (row) {
       var d = Number(row.getAttribute("data-day")), isToday = d === now.day;
       row.classList.toggle("is-today", isToday);
-      row.querySelector("th").textContent = (isToday ? "Today · " : "") + DAY_NAMES[d];
+      row.querySelector("th").textContent = (isToday ? "Today, " : "") + DAY_NAMES[d];
       if (isToday) row.setAttribute("aria-current", "date"); else row.removeAttribute("aria-current");
     });
   }
@@ -71,79 +72,25 @@
     bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 5000 }).show();
   }
 
-  /* ---------- Offcanvas drawer helpers ---------- */
-  var drawer = document.getElementById("drawer");
-  var toggle = document.querySelector('[data-bs-target="#drawer"]');
-  if (drawer && toggle && window.bootstrap) {
-    var oc = bootstrap.Offcanvas.getOrCreateInstance(drawer);
-    var pendingTarget = null;
-    drawer.addEventListener("show.bs.offcanvas", function () { toggle.setAttribute("aria-expanded", "true"); });
-    drawer.addEventListener("hidden.bs.offcanvas", function () {
-      toggle.setAttribute("aria-expanded", "false");
-      if (pendingTarget) {
-        var t = pendingTarget;
-        pendingTarget = null;
-        // Defer: Bootstrap's data-api refocuses the toggle on "hidden" after this handler runs
-        setTimeout(function () {
-          history.pushState(null, "", "#" + t.id);
-          if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
-          t.focus({ preventScroll: true });
-          t.scrollIntoView();
-        }, 0);
-      } else {
-        toggle.focus();
-      }
-    });
-    // In-page links: close first, then scroll (Bootstrap locks body scroll while open)
-    drawer.querySelectorAll("a[data-drawer-link]").forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        var target = document.querySelector(a.getAttribute("href"));
-        if (!target) return;
-        e.preventDefault();
-        pendingTarget = target;
-        oc.hide();
-      });
-    });
-    window.matchMedia("(min-width: 992px)").addEventListener("change", function (mq) {
-      if (mq.matches) oc.hide();
-    });
+  /* ---------- Home header: clear over the photo, solid once you scroll ---------- */
+  var overHeader = document.querySelector("[data-over]");
+  if (overHeader) {
+    var setHeader = function () { overHeader.classList.toggle("is-top", window.scrollY < 40); };
+    window.addEventListener("scroll", setHeader, { passive: true });
+    setHeader();
   }
 
-  /* ---------- Header follows the Day/Night theme of the section under it ---------- */
-  var header = document.querySelector(".site-header");
-  var themed = Array.prototype.slice.call(document.querySelectorAll("main [data-theme], .site-footer"))
-    .filter(function (el) { return !el.parentElement.closest("main [data-theme]"); });
-  var toTop = document.querySelector("[data-to-top]");
-
-  function onScroll() {
-    if (header) {
-      var y = header.getBoundingClientRect().bottom + 1, theme = "day";
-      for (var i = 0; i < themed.length; i++) {
-        var r = themed[i].getBoundingClientRect();
-        if (r.top <= y && r.bottom > y) { theme = themed[i].getAttribute("data-theme") || "day"; break; }
-      }
-      if (header.getAttribute("data-theme") !== theme) {
-        header.setAttribute("data-theme", theme);
-        header.setAttribute("data-bs-theme", theme === "night" ? "dark" : "light");
-      }
-    }
-    if (toTop) toTop.classList.toggle("d-none", window.scrollY < 800);
-  }
-  var ticking = false;
-  window.addEventListener("scroll", function () {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { onScroll(); ticking = false; });
-  }, { passive: true });
-  window.addEventListener("resize", onScroll);
-  onScroll();
-
-  if (toTop) {
-    toTop.addEventListener("click", function (e) {
-      e.preventDefault();
-      window.scrollTo({ top: 0 });
-      var skip = document.querySelector(".brand");
-      if (skip) skip.focus({ preventScroll: true });
+  /* ---------- Home price list: the photo follows the dish you point at ---------- */
+  var boardPhoto = document.querySelector("[data-board-photo]");
+  if (boardPhoto) {
+    var dishes = document.querySelectorAll("a[data-photo]");
+    dishes.forEach(function (a) {
+      var show = function () {
+        dishes.forEach(function (o) { o.classList.toggle("is-shown", o === a); });
+        if (boardPhoto.src !== a.dataset.photo) { boardPhoto.src = a.dataset.photo; boardPhoto.alt = a.dataset.alt; }
+      };
+      a.addEventListener("mouseenter", show);
+      a.addEventListener("focus", show);
     });
   }
 
@@ -209,23 +156,6 @@
       booking.setAttribute("data-last-url", url);
       window.open(url, "_blank", "noopener");
       toast("WhatsApp opened with your inquiry. Press send there to reach Cofftail.");
-    });
-  }
-
-  /* ---------- Loyalty demo sign-up (nothing stored or sent) ---------- */
-  var loyalty = document.getElementById("loyalty-form");
-  if (loyalty) {
-    loyalty.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!validate(loyalty)) return;
-      var name = loyalty.elements.name.value.trim();
-      var success = document.getElementById("loyalty-success");
-      success.querySelector("[data-loyalty-name]").textContent = name.split(" ")[0];
-      success.querySelector("[data-loyalty-card-name]").textContent = name;
-      loyalty.classList.add("d-none");
-      success.classList.remove("d-none");
-      success.focus();
-      toast("Sample card created. Demo only: sign-ups are not saved yet.");
     });
   }
 
